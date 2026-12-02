@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#1E2A32">
   <link rel="icon" href="images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -38,10 +39,14 @@
     <h1><span data-i18n="h1a">Nous prenons soin de votre</span> <span class="swap" id="swap">maison</span></h1>
     <p class="lead" data-i18n="lead">Nettoyage, peinture, menuiserie et innovation immobilière : une seule équipe pour construire, aménager et entretenir votre habitat.</p>
     <div class="cta">
-      <a class="btn" data-wa target="_blank" href="#" data-i18n="cta1">Devis gratuit sur WhatsApp</a>
+      <a class="btn" data-wa target="_blank" rel="noopener" href="#" data-i18n="cta1">Devis gratuit sur WhatsApp</a>
       <a class="btn ghost" href="#resultats" data-i18n="cta2">Voir nos réalisations</a>
     </div>
-    <ul class="trust"><li data-i18n="tr1">Devis gratuit</li><li data-i18n="tr2">Travail soigné</li><li data-i18n="tr3">Équipe à votre écoute</li></ul>
+    <ul class="trust">
+      <li data-i18n="tr1">Devis gratuit</li>
+      <li data-i18n="tr2">Travail soigné</li>
+      <li data-i18n="tr3">Équipe à votre écoute</li>
+    </ul>
   </div>
 
   <div class="hv"><div class="ring"></div><img src="images/logo.png" alt="Bright and Touch Service"></div>
@@ -50,10 +55,10 @@
 </section>
 
 <section class="band">
-  <div><b>🧽</b><span data-i18n="b1">Nettoyage</span></div>
-  <div><b>🎨</b><span data-i18n="b2">Peinture</span></div>
-  <div><b>🪚</b><span data-i18n="b3">Menuiserie et meubles</span></div>
-  <div><b>🏠</b><span data-i18n="b4">Innovation immobilière</span></div>
+  <div data-service="sol"><b>🧽</b><span data-i18n="b1">Nettoyage</span></div>
+  <div data-service="peinture"><b>🎨</b><span data-i18n="b2">Peinture</span></div>
+  <div data-service="menuiserie"><b>🪚</b><span data-i18n="b3">Menuiserie et meubles</span></div>
+  <div data-service="immo" class="is-immo"><b>🏠</b><span data-i18n="b4">Innovation immobilière</span></div>
 </section>
 
 <!-- ===== RÉALISATIONS ===== -->
@@ -91,22 +96,37 @@
 <section id="services" class="alt">
   <div class="in">
     <h2 data-i18n="s0">Nos services</h2>
+    <p class="sub" data-i18n="s1">Cliquez sur un pôle ou sur Immobilier pour afficher son visuel et préparer votre devis.</p>
     <div class="grid">
-      <div class="card">
+      <div class="card" data-service="sol">
         <div class="ic">🧽</div><h3 data-i18n="c1">Nettoyage à domicile</h3>
         <ul data-i18n="l1"><li>Canapés et fauteuils</li><li>Matelas</li><li>Tapis et moquettes</li><li>Sols</li><li>Douches et salles de bain</li><li>Rideaux</li></ul>
       </div>
-      <div class="card">
+      <div class="card" data-service="peinture">
         <div class="ic">🎨</div><h3 data-i18n="c2">Peinture</h3>
         <ul data-i18n="l2"><li>Peinture intérieure</li><li>Peinture extérieure</li><li>Façades et ravalement</li><li>Finitions décoratives</li></ul>
       </div>
-      <div class="card">
+      <div class="card" data-service="menuiserie">
         <div class="ic">🪚</div><h3 data-i18n="c3">Menuiserie et meubles</h3>
         <ul data-i18n="l3"><li>Meubles sur mesure</li><li>Portes et fenêtres</li><li>Placards et cuisines</li><li>Idées et design de meubles</li></ul>
       </div>
-      <div class="card">
+      <div class="card is-immo" data-service="immo">
         <div class="ic">🏠</div><h3 data-i18n="c4">Innovation immobilière</h3>
         <ul data-i18n="l4"><li>Accompagnement de votre projet</li><li>Solutions modernes pour l'habitat</li><li>Idées d'aménagement</li></ul>
+        <span class="pill" data-i18n="immoBadge">Voir l'aperçu immobilier →</span>
+      </div>
+    </div>
+
+    <div id="immo-apercu" class="immo-box" aria-live="polite">
+      <img src="images/immobilier.jpg" alt="Innovation immobilière Bright and Touch Service">
+      <div class="immo-content">
+        <span class="immo-tag" data-i18n="immoTag">Pôle Immobilier</span>
+        <h3 data-i18n="immoTitle">Innovation immobilière &amp; valorisation de l'habitat</h3>
+        <p data-i18n="immoDesc">Nous vous accompagnons dans la modernisation, la restructuration et la mise en valeur de vos biens immobiliers avec des solutions durables et esthétiques.</p>
+        <div class="immo-actions">
+          <button type="button" class="btn small-btn" id="immo-ba-btn" data-i18n="immoBaBtn">Voir dans Avant / Après</button>
+          <a href="#contact" class="btn line small-btn" id="immo-quote-btn" data-i18n="immoQuoteBtn">Demander un devis immobilier</a>
+        </div>
       </div>
     </div>
   </div>
@@ -150,7 +170,7 @@
     <h2 data-i18n="k0">Demander un devis</h2>
     <div class="contact">
       <div class="infos">
-        <a data-wa target="_blank" href="#" data-i18n="k1">💬 WhatsApp : écrivez-nous</a>
+        <a data-wa target="_blank" rel="noopener" href="#" data-i18n="k1">💬 WhatsApp : écrivez-nous</a>
         <a data-tel href="#">📞 <span class="t-tel"></span></a>
         <a data-email href="#">✉️ brightandtouchservice@gmail.com</a>
         <div data-i18n="k2">🕖 Lundi – Samedi : 7h – 18h</div>
@@ -180,18 +200,18 @@
 </section>
 
 <footer>
-  <img src="images/logo.png" alt="">
+  <img src="images/logo.png" alt="Logo Bright and Touch Service">
   <p><b>Bright and Touch Service</b></p>
   <p data-i18n="ft">Redonner de l'éclat à votre espace</p>
   <p><a data-email href="#">brightandtouchservice@gmail.com</a></p>
 </footer>
 
-<a class="wa" data-wa target="_blank" href="#" aria-label="WhatsApp">💬</a>
+<a class="wa" data-wa target="_blank" rel="noopener" href="#" aria-label="WhatsApp">💬</a>
 <button class="totop" id="totop" aria-label="↑">↑</button>
 
 <div class="bar">
   <a data-tel href="#" data-i18n="bar1">📞 Appeler</a>
-  <a data-wa target="_blank" href="#">💬 WhatsApp</a>
+  <a data-wa target="_blank" rel="noopener" href="#">💬 WhatsApp</a>
 </div>
 
 <script src="script.js"></script>
