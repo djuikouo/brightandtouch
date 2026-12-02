@@ -16,20 +16,20 @@ const CONFIG = {
    ===================================================================== */
 const REAL = {
 
-  sol: {
-    label: { fr: "🧼 Sol", en: "🧼 Floor" },
-    service: "Nettoyage sols, douches, salles de bain",
+  menuiserie: {
+    label: { fr: "🪚 Menuiserie", en: "🪚 Carpentry" },
+    service: "Menuiserie et meubles",
     cas: [
       {
-        avant: "sol-avant", apres: "sol-apres",
-        titre:    { fr: "Sol de WC : du terni au net",
-                    en: "Toilet floor: from dull to spotless" },
-        probleme: { fr: "Le carrelage était terni : traces brunes, saleté incrustée dans les joints et surface sans éclat.",
-                    en: "The tiles were dull, with brown marks, dirt stuck in the grout lines and no shine." },
-        travail:  { fr: "Nous avons décollé la saleté avec un produit adapté, frotté les carreaux et les joints, puis rincé et séché le sol.",
-                    en: "We loosened the dirt with a suitable product, scrubbed the tiles and grout lines, then rinsed and dried the floor." },
-        resultat: { fr: "Un sol net, des joints propres et une pièce beaucoup plus agréable à utiliser.",
-                    en: "A clean floor, tidy grout lines and a much more pleasant room." }
+        avant: "menuiserie-avant", apres: "menuiserie-apres",
+        titre:    { fr: "Menuiserie et meubles : du brut au fini sur mesure",
+                    en: "Carpentry and furniture: from raw to custom finish" },
+        probleme: { fr: "Manque de rangement, meubles abîmés ou ajustements à refaire sur portes et placards.",
+                    en: "Lack of storage, worn furniture or adjustments needed on doors and wardrobes." },
+        travail:  { fr: "Prise de mesures, découpe, assemblage soigné et pose des finitions adaptées à l'espace.",
+                    en: "Measuring, cutting, careful assembly and fitting tailored to the space." },
+        resultat: { fr: "Des meubles et boiseries solides, fonctionnels et bien intégrés à la pièce.",
+                    en: "Sturdy, practical woodwork and furniture well matched to the room." }
       }
     ]
   },
@@ -64,19 +64,18 @@ const REAL = {
     cas: [
       {
         avant: "immobilier", apres: "immobilier",
-        titre:    { fr: "Innovation immobilière : valorisation et modernité",
-                    en: "Real estate innovation: value and modern touch" },
-        probleme: { fr: "Un espace à repenser ou à moderniser pour mieux correspondre aux besoins actuels.",
-                    en: "A space to rethink or modernise to better fit current needs." },
-        travail:  { fr: "Accompagnement, conseils d'aménagement et solutions modernes adaptées à votre bien.",
-                    en: "Project support, layout advice and modern solutions tailored to your property." },
-        resultat: { fr: "Un bien immobilier plus attractif, fonctionnel et valorisé.",
-                    en: "A more attractive, functional and higher-value property." }
+        titre:    { fr: "Immobilier : avant et après transformation",
+                    en: "Real estate: before and after transformation" },
+        probleme: { fr: "Un espace vieilli ou mal optimisé nécessitant une mise à niveau.",
+                    en: "An outdated or poorly laid-out space needing an upgrade." },
+        travail:  { fr: "Accompagnement, réorganisation et solutions modernes adaptées au bien.",
+                    en: "Project support, reorganisation and modern solutions tailored to the property." },
+        resultat: { fr: "Un bien immobilier modernisé, fonctionnel et mieux valorisé.",
+                    en: "A modernised, functional and higher-value property." }
       }
     ]
   }
 };
-
 /* ===================================================================== */
 
 const $  = s => document.querySelector(s);
