@@ -15,6 +15,7 @@
 <body>
 <div class="progress" id="progress"></div>
 
+<!-- En-tête & navigation -->
 <header class="nav" id="nav">
   <a class="brand" href="#top"><img src="images/logo.png" alt="Logo Bright and Touch Service"><span>Bright and Touch</span></a>
   <button class="lang" id="lang" aria-label="Langue / Language">🌐 EN</button>
@@ -27,177 +28,187 @@
   </nav>
 </header>
 
-<section class="hero" id="top">
-  <span class="bub" style="left:6%;width:38px;height:38px"></span>
-  <span class="bub" style="left:24%;width:22px;height:22px;animation-delay:2s"></span>
-  <span class="bub" style="left:48%;width:46px;height:46px;animation-delay:5s"></span>
-  <span class="bub" style="left:70%;width:28px;height:28px;animation-delay:1s"></span>
-  <span class="bub" style="left:90%;width:52px;height:52px;animation-delay:3.5s"></span>
+<main>
+  <!-- Hero d'accueil -->
+  <section class="hero" id="top">
+    <span class="bub" style="left:6%;width:38px;height:38px"></span>
+    <span class="bub" style="left:24%;width:22px;height:22px;animation-delay:2s"></span>
+    <span class="bub" style="left:48%;width:46px;height:46px;animation-delay:5s"></span>
+    <span class="bub" style="left:70%;width:28px;height:28px;animation-delay:1s"></span>
+    <span class="bub" style="left:90%;width:52px;height:52px;animation-delay:3.5s"></span>
 
-  <div class="hero-in">
-    <p class="kicker" data-i18n="kicker">Peinture · Menuiserie · Nettoyage · Immobilier</p>
-    <h1><span data-i18n="h1a">Nous prenons soin de votre</span> <span class="swap" id="swap">maison</span></h1>
-    <p class="lead" data-i18n="lead">Nettoyage, peinture, menuiserie et innovation immobilière : une seule équipe pour construire, aménager et entretenir votre habitat.</p>
-    <div class="cta">
-      <a class="btn" data-wa target="_blank" rel="noopener" href="#" data-i18n="cta1">Devis gratuit sur WhatsApp</a>
-      <a class="btn ghost" href="#resultats" data-i18n="cta2">Voir nos réalisations</a>
+    <div class="hero-in">
+      <p class="kicker" data-i18n="kicker">Peinture · Menuiserie · Nettoyage · Immobilier</p>
+      <h1><span data-i18n="h1a">Nous prenons soin de votre</span> <span class="swap" id="swap">maison</span></h1>
+      <p class="lead" data-i18n="lead">Nettoyage, peinture, menuiserie et innovation immobilière : une seule équipe pour construire, aménager et entretenir votre habitat.</p>
+      <div class="cta">
+        <a class="btn" data-wa target="_blank" rel="noopener" href="#" data-i18n="cta1">Devis gratuit sur WhatsApp</a>
+        <a class="btn ghost" href="#resultats" data-i18n="cta2">Voir nos réalisations</a>
+      </div>
+      <ul class="trust">
+        <li data-i18n="tr1">Devis gratuit</li>
+        <li data-i18n="tr2">Travail soigné</li>
+        <li data-i18n="tr3">Équipe à votre écoute</li>
+      </ul>
     </div>
-    <ul class="trust">
-      <li data-i18n="tr1">Devis gratuit</li>
-      <li data-i18n="tr2">Travail soigné</li>
-      <li data-i18n="tr3">Équipe à votre écoute</li>
-    </ul>
-  </div>
 
-  <div class="hv"><div class="ring"></div><img src="images/logo.png" alt="Bright and Touch Service"></div>
+    <div class="hv"><div class="ring"></div><img src="images/logo.png" alt="Bright and Touch Service"></div>
 
-  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,90 1440,40 L1440,80 L0,80 Z" fill="#fff"/></svg>
-</section>
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,90 1440,40 L1440,80 L0,80 Z" fill="#fff"/></svg>
+  </section>
 
-<section class="band">
-  <div data-service="sol"><b>🧽</b><span data-i18n="b1">Nettoyage</span></div>
-  <div data-service="peinture"><b>🎨</b><span data-i18n="b2">Peinture</span></div>
-  <div data-service="menuiserie"><b>🪚</b><span data-i18n="b3">Menuiserie et meubles</span></div>
-  <div data-service="immo" class="is-immo"><b>🏠</b><span data-i18n="b4">Innovation immobilière</span></div>
-</section>
+  <!-- Bande rapide des pôles -->
+  <section class="band" aria-label="Domaines d'intervention">
+    <div data-service="sol"><b>🧽</b><span data-i18n="b1">Nettoyage</span></div>
+    <div data-service="peinture"><b>🎨</b><span data-i18n="b2">Peinture</span></div>
+    <div data-service="menuiserie"><b>🪚</b><span data-i18n="b3">Menuiserie et meubles</span></div>
+    <div data-service="immo" class="is-immo"><b>🏠</b><span data-i18n="b4">Innovation immobilière</span></div>
+  </section>
 
-<!-- ===== RÉALISATIONS ===== -->
-<section id="resultats" class="reals">
-  <div class="in">
-    <p class="eyebrow" data-i18n="r0">Avant / Après</p>
-    <h2 data-i18n="r1">Nos réalisations</h2>
-    <p class="sub" data-i18n="r2">Choisissez un service, puis faites glisser le curseur pour voir la transformation.</p>
-    <div class="tabs" id="tabs"></div>
+  <!-- Réalisations Avant / Après -->
+  <section id="resultats" class="reals">
+    <div class="in">
+      <p class="eyebrow" data-i18n="r0">Avant / Après</p>
+      <h2 data-i18n="r1">Nos réalisations</h2>
+      <p class="sub" data-i18n="r2">Choisissez un service, puis faites glisser le curseur pour voir la transformation.</p>
+      <div class="tabs" id="tabs"></div>
 
-    <div class="showcase">
-      <div class="ba-wrap">
-        <div class="ba" id="ba">
-          <div class="layer" id="la"></div>
-          <div class="layer" id="lb"></div>
-          <span class="tag" style="left:12px" data-i18n="tg1">Avant</span>
-          <span class="tag" style="right:12px" data-i18n="tg2">Après</span>
-          <div class="handle"></div>
-          <input type="range" min="0" max="100" value="50" id="sl" aria-label="Avant / Après">
+      <div class="showcase">
+        <div class="ba-wrap">
+          <div class="ba" id="ba">
+            <div class="layer" id="la"></div>
+            <div class="layer" id="lb"></div>
+            <span class="tag" style="left:12px" data-i18n="tg1">Avant</span>
+            <span class="tag" style="right:12px" data-i18n="tg2">Après</span>
+            <div class="handle"></div>
+            <input type="range" min="0" max="100" value="50" id="sl" aria-label="Avant / Après">
+          </div>
+          <div class="cases" id="cases"></div>
         </div>
-        <div class="cases" id="cases"></div>
-      </div>
 
-      <article class="story" id="story">
-        <h3 id="st-titre"></h3>
-        <div class="blk"><span data-i18n="lb1">Le problème</span><p id="st-pb"></p></div>
-        <div class="blk"><span data-i18n="lb2">Notre intervention</span><p id="st-wk"></p></div>
-        <div class="blk"><span data-i18n="lb3">Le résultat</span><p id="st-rs"></p></div>
-        <a class="btn" href="#contact" id="st-cta" data-i18n="lb4">Demander un devis pour ce service</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="services" class="alt">
-  <div class="in">
-    <h2 data-i18n="s0">Nos services</h2>
-    <p class="sub" data-i18n="s1">Cliquez sur un pôle ou sur Immobilier pour afficher son visuel et préparer votre devis.</p>
-    <div class="grid">
-      <div class="card" data-service="sol">
-        <div class="ic">🧽</div><h3 data-i18n="c1">Nettoyage à domicile</h3>
-        <ul data-i18n="l1"><li>Canapés et fauteuils</li><li>Matelas</li><li>Tapis et moquettes</li><li>Sols</li><li>Douches et salles de bain</li><li>Rideaux</li></ul>
-      </div>
-      <div class="card" data-service="peinture">
-        <div class="ic">🎨</div><h3 data-i18n="c2">Peinture</h3>
-        <ul data-i18n="l2"><li>Peinture intérieure</li><li>Peinture extérieure</li><li>Façades et ravalement</li><li>Finitions décoratives</li></ul>
-      </div>
-      <div class="card" data-service="menuiserie">
-        <div class="ic">🪚</div><h3 data-i18n="c3">Menuiserie et meubles</h3>
-        <ul data-i18n="l3"><li>Meubles sur mesure</li><li>Portes et fenêtres</li><li>Placards et cuisines</li><li>Idées et design de meubles</li></ul>
-      </div>
-      <div class="card is-immo" data-service="immo">
-        <div class="ic">🏠</div><h3 data-i18n="c4">Innovation immobilière</h3>
-        <ul data-i18n="l4"><li>Accompagnement de votre projet</li><li>Solutions modernes pour l'habitat</li><li>Idées d'aménagement</li></ul>
-        <span class="pill" data-i18n="immoBadge">Voir l'aperçu immobilier →</span>
+        <article class="story" id="story">
+          <h3 id="st-titre"></h3>
+          <div class="blk"><span data-i18n="lb1">Le problème</span><p id="st-pb"></p></div>
+          <div class="blk"><span data-i18n="lb2">Notre intervention</span><p id="st-wk"></p></div>
+          <div class="blk"><span data-i18n="lb3">Le résultat</span><p id="st-rs"></p></div>
+          <a class="btn" href="#contact" id="st-cta" data-i18n="lb4">Demander un devis pour ce service</a>
+        </article>
       </div>
     </div>
+  </section>
 
-    <div id="immo-apercu" class="immo-box" aria-live="polite">
-      <img src="images/immobilier.jpg" alt="Innovation immobilière Bright and Touch Service">
-      <div class="immo-content">
-        <span class="immo-tag" data-i18n="immoTag">Pôle Immobilier</span>
-        <h3 data-i18n="immoTitle">Innovation immobilière &amp; valorisation de l'habitat</h3>
-        <p data-i18n="immoDesc">Nous vous accompagnons dans la modernisation, la restructuration et la mise en valeur de vos biens immobiliers avec des solutions durables et esthétiques.</p>
-        <div class="immo-actions">
-          <button type="button" class="btn small-btn" id="immo-ba-btn" data-i18n="immoBaBtn">Voir dans Avant / Après</button>
-          <a href="#contact" class="btn line small-btn" id="immo-quote-btn" data-i18n="immoQuoteBtn">Demander un devis immobilier</a>
+  <!-- Catalogue des services & aperçu Immobilier -->
+  <section id="services" class="alt">
+    <div class="in">
+      <h2 data-i18n="s0">Nos services</h2>
+      <p class="sub" data-i18n="s1">Cliquez sur un pôle ou sur Immobilier pour afficher son image et préparer votre devis.</p>
+
+      <div class="grid">
+        <article class="card" data-service="sol">
+          <div class="ic">🧽</div><h3 data-i18n="c1">Nettoyage à domicile</h3>
+          <ul data-i18n="l1"><li>Canapés et fauteuils</li><li>Matelas</li><li>Tapis et moquettes</li><li>Sols</li><li>Douches et salles de bain</li><li>Rideaux</li></ul>
+        </article>
+        <article class="card" data-service="peinture">
+          <div class="ic">🎨</div><h3 data-i18n="c2">Peinture</h3>
+          <ul data-i18n="l2"><li>Peinture intérieure</li><li>Peinture extérieure</li><li>Façades et ravalement</li><li>Finitions décoratives</li></ul>
+        </article>
+        <article class="card" data-service="menuiserie">
+          <div class="ic">🪚</div><h3 data-i18n="c3">Menuiserie et meubles</h3>
+          <ul data-i18n="l3"><li>Meubles sur mesure</li><li>Portes et fenêtres</li><li>Placards et cuisines</li><li>Idées et design de meubles</li></ul>
+        </article>
+        <article class="card is-immo" data-service="immo">
+          <div class="ic">🏠</div><h3 data-i18n="c4">Innovation immobilière</h3>
+          <ul data-i18n="l4"><li>Accompagnement de votre projet</li><li>Solutions modernes pour l'habitat</li><li>Idées d'aménagement</li></ul>
+          <span class="pill" data-i18n="immoBadge">Afficher l'image immobilier →</span>
+        </article>
+      </div>
+
+      <div id="immo-apercu" class="immo-box" aria-live="polite">
+        <img src="images/immobilier.jpg" alt="Innovation immobilière Bright and Touch Service">
+        <div class="immo-content">
+          <span class="immo-tag" data-i18n="immoTag">Pôle Immobilier</span>
+          <h3 data-i18n="immoTitle">Innovation immobilière &amp; valorisation de l'habitat</h3>
+          <p data-i18n="immoDesc">Nous vous accompagnons dans la modernisation, la restructuration et la mise en valeur de vos biens immobiliers avec des solutions durables et soignées.</p>
+          <div class="immo-actions">
+            <button type="button" class="btn small-btn" id="immo-ba-btn" data-i18n="immoBaBtn">Voir dans Avant / Après</button>
+            <a href="#contact" class="btn line small-btn" id="immo-quote-btn" data-i18n="immoQuoteBtn">Demander un devis immobilier</a>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="in">
-    <h2 data-i18n="y0">Pourquoi nous choisir ?</h2>
-    <div class="why">
-      <div><b>🛠️</b><span data-i18n="y1">Travail soigné</span></div>
-      <div><b>🧾</b><span data-i18n="y2">Devis gratuit</span></div>
-      <div><b>🏠</b><span data-i18n="y3">On vient chez vous</span></div>
-      <div><b>💯</b><span data-i18n="y4">Satisfaction garantie</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="in">
-    <h2 data-i18n="e0">Comment ça se passe</h2>
-    <ol class="steps">
-      <li data-i18n="e1"><b>Vous nous écrivez</b> et décrivez votre besoin (une photo aide).</li>
-      <li data-i18n="e2"><b>Vous recevez un devis</b> gratuit, sans surprise.</li>
-      <li data-i18n="e3"><b>Nous intervenons chez vous</b> avec tout le matériel.</li>
-    </ol>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="in">
-    <h2 data-i18n="f0">Questions fréquentes</h2>
-    <details><summary data-i18n="q1">Où intervenez-vous ?</summary><p data-i18n="a1">Chez vous, dans votre ville et ses environs. Écrivez-nous votre quartier pour confirmer.</p></details>
-    <details><summary data-i18n="q2">Comment obtenir un prix ?</summary><p data-i18n="a2">Envoyez-nous une photo ou une description de votre projet sur WhatsApp ou par e-mail : le devis est gratuit.</p></details>
-    <details><summary data-i18n="q3">Quels services proposez-vous ?</summary><p data-i18n="a3">Nettoyage, peinture, menuiserie et meubles, et innovation immobilière. Dites-nous votre besoin, même s'il touche plusieurs domaines.</p></details>
-    <details><summary data-i18n="q4">Combien de temps dure une intervention ?</summary><p data-i18n="a4">Cela dépend du service et de la taille du projet. Nous vous donnons un délai avec le devis.</p></details>
-  </div>
-</section>
-
-<section id="contact" class="alt">
-  <div class="in">
-    <h2 data-i18n="k0">Demander un devis</h2>
-    <div class="contact">
-      <div class="infos">
-        <a data-wa target="_blank" rel="noopener" href="#" data-i18n="k1">💬 WhatsApp : écrivez-nous</a>
-        <a data-tel href="#">📞 <span class="t-tel"></span></a>
-        <a data-email href="#">✉️ brightandtouchservice@gmail.com</a>
-        <div data-i18n="k2">🕖 Lundi – Samedi : 7h – 18h</div>
+  <!-- Engagements -->
+  <section>
+    <div class="in">
+      <h2 data-i18n="y0">Pourquoi nous choisir ?</h2>
+      <div class="why">
+        <div><b>🛠️</b><span data-i18n="y1">Travail soigné</span></div>
+        <div><b>🧾</b><span data-i18n="y2">Devis gratuit</span></div>
+        <div><b>🏠</b><span data-i18n="y3">On vient chez vous</span></div>
+        <div><b>💯</b><span data-i18n="y4">Satisfaction garantie</span></div>
       </div>
-
-      <form id="form" novalidate>
-        <input type="text" id="nom" data-ph="p1" placeholder="Votre nom">
-        <input type="text" id="quartier" data-ph="p2" placeholder="Votre quartier">
-
-        <fieldset class="choix" id="choix">
-          <legend data-i18n="lg">Quel service souhaitez-vous ? (cochez un ou plusieurs)</legend>
-          <label><input type="checkbox" value="Nettoyage canapés, matelas, tapis"><span data-i18n="o1">Nettoyage canapés, matelas, tapis</span></label>
-          <label><input type="checkbox" value="Nettoyage sols, douches, salles de bain"><span data-i18n="o2">Nettoyage sols, douches, salles de bain</span></label>
-          <label><input type="checkbox" value="Peinture"><span data-i18n="o3">Peinture</span></label>
-          <label><input type="checkbox" value="Menuiserie et meubles"><span data-i18n="o4">Menuiserie et meubles</span></label>
-          <label><input type="checkbox" value="Innovation immobilière"><span data-i18n="o5">Innovation immobilière</span></label>
-        </fieldset>
-
-        <textarea id="msg" rows="3" data-ph="p3" placeholder="Détails (facultatif)"></textarea>
-        <p class="erreur" id="erreur" role="alert"></p>
-        <button class="btn" type="submit" data-i18n="k3">Envoyer sur WhatsApp</button>
-        <p class="hint" data-i18n="hint">Vous serez redirigé vers WhatsApp : il suffit d'appuyer sur Envoyer.</p>
-        <button class="btn line" type="button" id="mailbtn" data-i18n="k4">Envoyer par e-mail</button>
-      </form>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- Déroulement -->
+  <section class="alt">
+    <div class="in">
+      <h2 data-i18n="e0">Comment ça se passe</h2>
+      <ol class="steps">
+        <li data-i18n="e1"><b>Vous nous écrivez</b> et décrivez votre besoin (une photo aide).</li>
+        <li data-i18n="e2"><b>Vous recevez un devis</b> gratuit, sans surprise.</li>
+        <li data-i18n="e3"><b>Nous intervenons chez vous</b> avec tout le matériel.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="in">
+      <h2 data-i18n="f0">Questions fréquentes</h2>
+      <details><summary data-i18n="q1">Où intervenez-vous ?</summary><p data-i18n="a1">Chez vous, dans votre ville et ses environs. Écrivez-nous votre quartier pour confirmer.</p></details>
+      <details><summary data-i18n="q2">Comment obtenir un prix ?</summary><p data-i18n="a2">Envoyez-nous une photo ou une description de votre projet sur WhatsApp ou par e-mail : le devis est gratuit.</p></details>
+      <details><summary data-i18n="q3">Quels services proposez-vous ?</summary><p data-i18n="a3">Nettoyage, peinture, menuiserie et meubles, et innovation immobilière. Dites-nous votre besoin, même s'il touche plusieurs domaines.</p></details>
+      <details><summary data-i18n="q4">Combien de temps dure une intervention ?</summary><p data-i18n="a4">Cela dépend du service et de la taille du projet. Nous vous donnons un délai avec le devis.</p></details>
+    </div>
+  </section>
+
+  <!-- Contact & devis -->
+  <section id="contact" class="alt">
+    <div class="in">
+      <h2 data-i18n="k0">Demander un devis</h2>
+      <div class="contact">
+        <div class="infos">
+          <a data-wa target="_blank" rel="noopener" href="#" data-i18n="k1">💬 WhatsApp : écrivez-nous</a>
+          <a data-tel href="#">📞 <span class="t-tel"></span></a>
+          <a data-email href="#">✉️ brightandtouchservice@gmail.com</a>
+          <div data-i18n="k2">🕖 Lundi – Samedi : 7h – 18h</div>
+        </div>
+
+        <form id="form" novalidate>
+          <input type="text" id="nom" data-ph="p1" placeholder="Votre nom">
+          <input type="text" id="quartier" data-ph="p2" placeholder="Votre quartier">
+
+          <fieldset class="choix" id="choix">
+            <legend data-i18n="lg">Quel service souhaitez-vous ? (cochez un ou plusieurs)</legend>
+            <label><input type="checkbox" value="Nettoyage canapés, matelas, tapis"><span data-i18n="o1">Nettoyage canapés, matelas, tapis</span></label>
+            <label><input type="checkbox" value="Nettoyage sols, douches, salles de bain"><span data-i18n="o2">Nettoyage sols, douches, salles de bain</span></label>
+            <label><input type="checkbox" value="Peinture"><span data-i18n="o3">Peinture</span></label>
+            <label><input type="checkbox" value="Menuiserie et meubles"><span data-i18n="o4">Menuiserie et meubles</span></label>
+            <label><input type="checkbox" value="Innovation immobilière"><span data-i18n="o5">Innovation immobilière</span></label>
+          </fieldset>
+
+          <textarea id="msg" rows="3" data-ph="p3" placeholder="Détails (facultatif)"></textarea>
+          <p class="erreur" id="erreur" role="alert"></p>
+          <button class="btn" type="submit" data-i18n="k3">Envoyer sur WhatsApp</button>
+          <p class="hint" data-i18n="hint">Vous serez redirigé vers WhatsApp : il suffit d'appuyer sur Envoyer.</p>
+          <button class="btn line" type="button" id="mailbtn" data-i18n="k4">Envoyer par e-mail</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
   <img src="images/logo.png" alt="Logo Bright and Touch Service">
