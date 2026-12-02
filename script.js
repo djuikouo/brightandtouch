@@ -52,9 +52,9 @@ const REAL = {
     ]
   },
 
- douche: {
+  douche: {
     label: { fr: "🚿 Douche", en: "🚿 Shower" },
-    service: "Nettoyage douches, salles de bain",
+    service: "Nettoyage sols, douches, salles de bain",
     cas: []
   },
 
