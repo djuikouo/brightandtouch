@@ -9,6 +9,10 @@ const CONFIG = {
 
 /* =====================================================================
    2) TES RÉALISATIONS (photos avant/après + explications)
+   Fichiers attendus dans images/ :
+   - sol-avant.jpg / sol-apres.jpg
+   - canape-avant.jpg / canape-apres.jpg
+   - immobilier.jpg
    ===================================================================== */
 const REAL = {
 
@@ -33,7 +37,19 @@ const REAL = {
   canape: {
     label: { fr: "🛋️ Canapé", en: "🛋️ Sofa" },
     service: "Nettoyage canapés, matelas, tapis",
-    cas: []
+    cas: [
+      {
+        avant: "canape-avant", apres: "canape-apres",
+        titre:    { fr: "Canapé : taches et saleté éliminées",
+                    en: "Sofa: stains and dirt removed" },
+        probleme: { fr: "Taches, auréoles et poussière accumulée sur l'assise et les accoudoirs.",
+                    en: "Stains, marks and dust built up on the seat and armrests." },
+        travail:  { fr: "Aspiration en profondeur, détachage ciblé, nettoyage doux du revêtement puis séchage soigné.",
+                    en: "Deep vacuuming, targeted stain removal, gentle upholstery cleaning and careful drying." },
+        resultat: { fr: "Un canapé propre, frais et ravivé pour le quotidien et les invités.",
+                    en: "A clean, fresh and revived sofa for everyday comfort and guests." }
+      }
+    ]
   },
 
   douche: {
@@ -201,7 +217,7 @@ const EN = {
   tg1:"Before", tg2:"After",
   lb1:"The problem", lb2:"Our work", lb3:"The result", lb4:"Request a quote for this service",
   s0:"Our services",
-  s1:"Click a service or Real estate to view its visual and prepare your quote.",
+  s1:"Click a service or Real estate to display its image and prepare your quote.",
   c1:"Home cleaning",
   l1:"<li>Sofas and armchairs</li><li>Mattresses</li><li>Rugs and carpets</li><li>Floors</li><li>Showers and bathrooms</li><li>Curtains</li>",
   c2:"Painting",
@@ -210,7 +226,7 @@ const EN = {
   l3:"<li>Custom furniture</li><li>Doors and windows</li><li>Wardrobes and kitchens</li><li>Furniture ideas and design</li>",
   c4:"Real estate innovation",
   l4:"<li>Support for your project</li><li>Modern housing solutions</li><li>Layout and design ideas</li>",
-  immoBadge:"View real estate preview →",
+  immoBadge:"Show real estate image →",
   immoTag:"Real estate division",
   immoTitle:"Real estate innovation & property value",
   immoDesc:"We support you in modernising, restructuring and enhancing your properties with durable and refined solutions.",
