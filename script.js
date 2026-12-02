@@ -3,23 +3,18 @@
    ===================================================================== */
 const CONFIG = {
   tel:   "+237 6 87 27 94 32",
-  wa:    "237687279432",       // les devis arrivent sur ce numéro WhatsApp
+  wa:    "237687279432",
   email: "brightandtouchservice@gmail.com"
 };
 
 /* =====================================================================
    2) TES RÉALISATIONS (photos avant/après + explications)
-   Pour ajouter une photo :
-     - mets les 2 photos dans le dossier images (ex : canape-avant.jpg et canape-apres.jpg)
-     - dans la bonne catégorie (sol, canape, douche), copie un bloc { ... }
-       et change les noms de photos et les textes (fr = français, en = anglais)
-   Une catégorie sans photo n'est pas affichée sur le site.
    ===================================================================== */
 const REAL = {
 
   sol: {
     label: { fr: "🧼 Sol", en: "🧼 Floor" },
-    service: "Nettoyage sols, douches, salles de bain",   // case cochée dans le formulaire
+    service: "Nettoyage sols, douches, salles de bain",
     cas: [
       {
         avant: "sol-avant", apres: "sol-apres",
@@ -32,45 +27,36 @@ const REAL = {
         resultat: { fr: "Un sol net, des joints propres et une pièce beaucoup plus agréable à utiliser.",
                     en: "A clean floor, tidy grout lines and a much more pleasant room." }
       }
-      // Pour un autre sol : mets une virgule après l'accolade ci-dessus, puis copie le bloc ici.
     ]
   },
 
   canape: {
     label: { fr: "🛋️ Canapé", en: "🛋️ Sofa" },
     service: "Nettoyage canapés, matelas, tapis",
-    cas: [
-      // MODÈLE : quand tu as tes photos, enlève les // devant les lignes ci-dessous
-      // {
-      //   avant: "canape-avant", apres: "canape-apres",
-      //   titre:    { fr: "Canapé en tissu : taches et odeurs en moins",
-      //               en: "Fabric sofa: fewer stains and odours" },
-      //   probleme: { fr: "Taches, auréoles et poussière accumulée sur l'assise et les accoudoirs.",
-      //               en: "Stains, marks and dust built up on the seat and armrests." },
-      //   travail:  { fr: "Aspiration en profondeur, traitement des taches, nettoyage du tissu puis séchage.",
-      //               en: "Deep vacuuming, stain treatment, fabric cleaning and drying." },
-      //   resultat: { fr: "Un canapé frais, des couleurs avivées, prêt à accueillir vos invités.",
-      //               en: "A fresh sofa with brighter colours, ready for your guests." }
-      // }
-    ]
+    cas: []
   },
 
   douche: {
     label: { fr: "🚿 Douche", en: "🚿 Shower" },
     service: "Nettoyage sols, douches, salles de bain",
+    cas: []
+  },
+
+  immo: {
+    label: { fr: "🏠 Immobilier", en: "🏠 Real estate" },
+    service: "Innovation immobilière",
     cas: [
-      // MODÈLE : enlève les // devant les lignes ci-dessous quand tu as tes photos
-      // {
-      //   avant: "douche-avant", apres: "douche-apres",
-      //   titre:    { fr: "Douche : calcaire et moisissures éliminés",
-      //               en: "Shower: limescale and mould removed" },
-      //   probleme: { fr: "Dépôts de calcaire sur la paroi et joints noircis par les moisissures.",
-      //               en: "Limescale deposits on the glass and grout blackened by mould." },
-      //   travail:  { fr: "Détartrage, traitement des joints, rinçage et finition brillante.",
-      //               en: "Descaling, grout treatment, rinsing and a shiny finish." },
-      //   resultat: { fr: "Une douche nette, des joints clairs et une salle de bain plus saine.",
-      //               en: "A clean shower, bright grout lines and a healthier bathroom." }
-      // }
+      {
+        avant: "immobilier", apres: "immobilier",
+        titre:    { fr: "Innovation immobilière : valorisation et modernité",
+                    en: "Real estate innovation: value and modern touch" },
+        probleme: { fr: "Un espace à repenser ou à moderniser pour mieux correspondre aux besoins actuels.",
+                    en: "A space to rethink or modernise to better fit current needs." },
+        travail:  { fr: "Accompagnement, conseils d'aménagement et solutions modernes adaptées à votre bien.",
+                    en: "Project support, layout advice and modern solutions tailored to your property." },
+        resultat: { fr: "Un bien immobilier plus attractif, fonctionnel et valorisé.",
+                    en: "A more attractive, functional and higher-value property." }
+      }
     ]
   }
 };
@@ -98,7 +84,7 @@ let cat = cats()[0], idx = 0;
 const tr = o => o[lang] || o.fr;
 
 function ui() {
-  // onglets des catégories
+  if (!has) return;
   const box = $("#tabs"), ks = cats();
   box.innerHTML = "";
   box.style.display = ks.length > 1 ? "flex" : "none";
@@ -109,7 +95,7 @@ function ui() {
     b.onclick = () => { cat = k; idx = 0; ui(); demo(); };
     box.appendChild(b);
   });
-  // puces 1 2 3 s'il y a plusieurs photos dans la catégorie
+
   const cs = $("#cases"), n = REAL[cat].cas.length;
   cs.innerHTML = "";
   cs.style.display = n > 1 ? "flex" : "none";
@@ -120,7 +106,7 @@ function ui() {
     c.onclick = () => { idx = i; ui(); demo(); };
     cs.appendChild(c);
   }
-  // photos + explications
+
   const c = REAL[cat].cas[idx];
   $("#la").style.backgroundImage = `url(images/${c.avant}.jpg)`;
   $("#lb").style.backgroundImage = `url(images/${c.apres}.jpg)`;
@@ -132,14 +118,51 @@ function ui() {
   s.classList.remove("anim"); void s.offsetWidth; s.classList.add("anim");
 }
 
-// Le bouton « devis pour ce service » coche la bonne case dans le formulaire
-$("#st-cta").addEventListener("click", () => {
-  const v = REAL[cat].service;
-  $$("#choix input").forEach(i => { if (i.value === v) i.checked = true; });
+function cocherService(val) {
+  if (!val) return;
+  $$("#choix input").forEach(i => {
+    if (i.value === val) i.checked = true;
+  });
   $("#erreur").textContent = "";
+}
+
+$("#st-cta").addEventListener("click", () => {
+  if (has && REAL[cat]) cocherService(REAL[cat].service);
 });
 
-// Curseur avant/après + petite démonstration automatique
+/* ===== AFFICHAGE IMMOBILIER AU CLIC PARTOUT ===== */
+function afficherImmobilier({ versResultats = false } = {}) {
+  cocherService("Innovation immobilière");
+  const box = $("#immo-apercu");
+  if (box) {
+    box.classList.remove("pulse");
+    void box.offsetWidth;
+    box.classList.add("pulse");
+  }
+  if (versResultats && has && REAL.immo && REAL.immo.cas.length) {
+    cat = "immo";
+    idx = 0;
+    ui();
+    $("#resultats").scrollIntoView({ behavior: "smooth" });
+    demo();
+    return;
+  }
+  if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+$$(".is-immo").forEach(el => {
+  el.addEventListener("click", () => afficherImmobilier({ versResultats: false }));
+});
+
+$("#immo-ba-btn").addEventListener("click", () => {
+  afficherImmobilier({ versResultats: true });
+});
+
+$("#immo-quote-btn").addEventListener("click", () => {
+  cocherService("Innovation immobilière");
+});
+
+/* ===== CURSEUR AVANT / APRÈS ===== */
 let stop = false;
 const setP = v => { $("#ba").style.setProperty("--p", v + "%"); $("#sl").value = v; };
 function tween(a, b, ms, done) {
@@ -158,9 +181,11 @@ function demo() {
 }
 $("#sl").addEventListener("pointerdown", () => stop = true);
 $("#sl").oninput = e => { stop = true; setP(e.target.value); };
-new IntersectionObserver((es, o) => {
-  if (es[0].isIntersecting) { demo(); o.disconnect(); }
-}, { threshold: .6 }).observe($("#ba"));
+if (has) {
+  new IntersectionObserver((es, o) => {
+    if (es[0].isIntersecting) { demo(); o.disconnect(); }
+  }, { threshold: .6 }).observe($("#ba"));
+}
 
 /* ===== TRADUCTION FR / EN ===== */
 const EN = {
@@ -176,6 +201,7 @@ const EN = {
   tg1:"Before", tg2:"After",
   lb1:"The problem", lb2:"Our work", lb3:"The result", lb4:"Request a quote for this service",
   s0:"Our services",
+  s1:"Click a service or Real estate to view its visual and prepare your quote.",
   c1:"Home cleaning",
   l1:"<li>Sofas and armchairs</li><li>Mattresses</li><li>Rugs and carpets</li><li>Floors</li><li>Showers and bathrooms</li><li>Curtains</li>",
   c2:"Painting",
@@ -184,6 +210,12 @@ const EN = {
   l3:"<li>Custom furniture</li><li>Doors and windows</li><li>Wardrobes and kitchens</li><li>Furniture ideas and design</li>",
   c4:"Real estate innovation",
   l4:"<li>Support for your project</li><li>Modern housing solutions</li><li>Layout and design ideas</li>",
+  immoBadge:"View real estate preview →",
+  immoTag:"Real estate division",
+  immoTitle:"Real estate innovation & property value",
+  immoDesc:"We support you in modernising, restructuring and enhancing your properties with durable and refined solutions.",
+  immoBaBtn:"View in Before / After",
+  immoQuoteBtn:"Request a real estate quote",
   y0:"Why choose us?", y1:"Careful work", y2:"Free quote", y3:"We come to you", y4:"Satisfaction guaranteed",
   e0:"How it works",
   e1:"<b>You write to us</b> and describe your need (a photo helps).",
@@ -238,7 +270,7 @@ setInterval(() => {
 
 // Démarrage
 if (has) ui();
-else {   // aucune photo : on cache toute la section
+else {
   $("#resultats").style.display = "none";
   $$('a[href="#resultats"]').forEach(a => a.style.display = "none");
 }
@@ -271,7 +303,6 @@ function valider() {
 ["input", "change"].forEach(ev => $("#form").addEventListener(ev, () => $("#erreur").textContent = ""));
 $("#lang").addEventListener("click", () => $("#erreur").textContent = "");
 
-// Message écrit en français pour toi, avec la langue du client
 const texte = () =>
   `Bonjour, je suis ${$("#nom").value.trim()} (${$("#quartier").value.trim()}). Je souhaite un devis pour : ${services().join(", ")}. ${$("#msg").value}\n(Langue du client : ${lang === "en" ? "anglais" : "français"})`;
 
