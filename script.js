@@ -10,7 +10,7 @@ const CONFIG = {
 /* =====================================================================
    2) TES RÉALISATIONS (photos avant/après + explications)
    Fichiers attendus dans images/ :
-   - sol-avant.jpg / sol-apres.jpg
+   - - menuiserie-avant.jpg / menuiserie-apres.jpg
    - canape-avant.jpg / canape-apres.jpg
    - immobilier.jpg
    ===================================================================== */
@@ -52,9 +52,9 @@ const REAL = {
     ]
   },
 
-  douche: {
+ douche: {
     label: { fr: "🚿 Douche", en: "🚿 Shower" },
-    service: "Nettoyage sols, douches, salles de bain",
+    service: "Nettoyage douches, salles de bain",
     cas: []
   },
 
@@ -245,6 +245,7 @@ const EN = {
   p1:"Your name", p2:"Your neighbourhood", p3:"Details (optional)",
   lg:"Which service do you need? (tick one or more)",
   o1:"Cleaning: sofas, mattresses, rugs", o2:"Cleaning: floors, showers, bathrooms",
+  o2:"Cleaning: showers, bathrooms","Cleaning: showers, bathrooms",
   o3:"Painting", o4:"Carpentry and furniture", o5:"Real estate innovation",
   k3:"Send on WhatsApp", k4:"Send by e-mail",
   hint:"You will be taken to WhatsApp: just press Send.",
